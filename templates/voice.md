@@ -1,6 +1,7 @@
 # voice.md
 
-Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
+Copy this to `.claude/youtube/voice.md` in this repo, fill it in, and commit it. The skills that
+write words for you to say read it. Ten
 minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
 the words out loud and a script in the wrong voice is unreadable on camera.
 

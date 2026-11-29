@@ -7,8 +7,8 @@ Code session opened in this repo.
 
 Eleven skills for running a YouTube channel, from
 [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill)
-(MIT, see `.claude/skills/LICENSE-youtube-agent-skill`). The files are unchanged from upstream
-commit `a2feb21`.
+(MIT, see `.claude/skills/LICENSE-youtube-agent-skill`), taken from upstream commit `a2feb21`.
+The only change is where the skills look for your voice profile (below).
 
 | command | what it does | tool |
 | --- | --- | --- |
@@ -38,8 +38,14 @@ python3 $K/yt-viral/swipe.py collected.json --min 2.0
 
 ### Voice profile
 
-Every skill first reads `~/.claude/youtube/voice.md`. Fill in [`templates/voice.md`](templates/voice.md)
-and copy it there, or give Claude three of your videos and ask it to write the file for you.
+Your voice profile lives in the repo at `.claude/youtube/voice.md`, so it survives cloud sessions,
+whose home folder is wiped each time. Six skills read it before writing anything: `/yt-script`,
+`/yt-package`, `/yt-seo`, `/yt-comment`, `/yt-plan` and `/yt-audit`. If it is missing they fall
+back to `~/.claude/youtube/voice.md`, and if that is missing too they ask for three of your videos,
+write the profile to the repo path and commit it.
+
+To write it yourself, copy [`templates/voice.md`](templates/voice.md) to `.claude/youtube/voice.md`,
+fill it in and commit it.
 
 None of these skills publish anything. Each one ends with a block for you to copy and the question
 "ship it, or change it?"
