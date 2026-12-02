@@ -96,3 +96,18 @@ It links the other skills together:
 
 It downloads audio or video only when the user owns it, has permission, or the licence allows it,
 and it never uses a logged-in browser session unless asked.
+
+## speech-to-text
+
+`/speech-to-text` turns speech in a video or audio file into timed text with
+[OpenAI Whisper](https://github.com/openai/whisper) (MIT), run locally, so the audio is never
+uploaded. One run writes SRT and VTT captions, a plain transcript and a JSON file with word-level
+timings. Whisper is a program, not a skill, so this folder is a skill written for this repo, and it
+does not include Whisper: install it with `pip install -U openai-whisper` (plus FFmpeg).
+
+`checktranscript.py` checks the JSON before anyone uses it. It uses Whisper's own failure
+thresholds to flag repeated lines, low-confidence stretches and text written over silence, and it
+lists the least certain words, which are usually names.
+
+The same JSON file works with the other skills: `/ffmpeg-skill` reads it for word-level cuts and
+karaoke captions, and `/yt-edit`, `/yt-chapters` and `/yt-shorts` read it as a transcript.
