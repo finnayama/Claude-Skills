@@ -49,3 +49,16 @@ fill it in and commit it.
 
 None of these skills publish anything. Each one ends with a block for you to copy and the question
 "ship it, or change it?"
+
+## last30days
+
+`/last30days <topic>` researches what people said about a topic in the last 30 days on Reddit, X,
+YouTube, Hacker News, Polymarket, GitHub and the web, and writes a brief that quotes and cites them.
+It comes from [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) v4.8.1
+(MIT, see `.claude/skills/LICENSE-last30days-skill`), upstream commit `d82c139`. It is packaged
+the way the author's `build-skill.sh` does it: demo media and dev-only scripts are left out.
+
+It runs a local Python engine and needs Python 3.12 or newer. It works without API keys, and
+optional keys (ScrapeCreators, xAI, Brave and others) add sources. On first run it walks you through
+setup and stores its settings in `~/.config/last30days/.env`. It asks before reading any browser
+cookies. It only publishes a report online if you pass `--publish`.
