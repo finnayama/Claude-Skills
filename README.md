@@ -62,3 +62,21 @@ It runs a local Python engine and needs Python 3.12 or newer. It works without A
 optional keys (ScrapeCreators, xAI, Brave and others) add sources. On first run it walks you through
 setup and stores its settings in `~/.config/last30days/.env`. It asks before reading any browser
 cookies. It only publishes a report online if you pass `--publish`.
+
+## ffmpeg-skill
+
+`/ffmpeg-skill` edits video and audio with the local FFmpeg: cuts, joins, 9:16 and square reframes,
+captions, logos and overlays, silence and filler removal, audio sync, loudness, and exports checked
+against each platform's spec (Reels, TikTok, Shorts, YouTube and others). It also triggers on its own
+whenever you mention a video or audio file. It comes from
+[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) v4.39.0 (MIT, see
+`.claude/skills/ffmpeg-skill/LICENSE`), upstream commit `e710a9a`, with the same files the author's
+`npx ffmpeg-skill --project` installer ships.
+
+It needs FFmpeg 6.1 or newer and Python 3.10 or newer, and nothing else: no network access, no API
+keys. Captions from speech need a local Whisper engine; captions from an SRT or text file do not.
+Check the setup with:
+
+```bash
+python3 .claude/skills/ffmpeg-skill/scripts/_contract.py doctor
+```
