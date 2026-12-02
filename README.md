@@ -80,3 +80,19 @@ Check the setup with:
 ```bash
 python3 .claude/skills/ffmpeg-skill/scripts/_contract.py doctor
 ```
+
+## yt-dlp
+
+`/yt-dlp` teaches Claude to use [yt-dlp](https://github.com/yt-dlp/yt-dlp), the command-line tool
+for pulling metadata, captions, thumbnails, audio and video from YouTube and other sites. yt-dlp is a
+program, not a skill, so this folder is a skill written for this repo. It does not include yt-dlp:
+the skill runs `yt-dlp` if it is installed, or `uvx yt-dlp` / `pip install -U yt-dlp` if not.
+
+It links the other skills together:
+- a transcript (`.srt`) feeds `/yt-edit`, `/yt-chapters`, `/yt-shorts` and `/yt-retention`
+- channel listings feed `/yt-viral`, via `to_swipe.py`, which converts them to the format
+  `swipe.py` expects
+- a downloaded video feeds `/ffmpeg-skill`
+
+It downloads audio or video only when the user owns it, has permission, or the licence allows it,
+and it never uses a logged-in browser session unless asked.
