@@ -111,3 +111,24 @@ lists the least certain words, which are usually names.
 
 The same JSON file works with the other skills: `/ffmpeg-skill` reads it for word-level cuts and
 karaoke captions, and `/yt-edit`, `/yt-chapters` and `/yt-shorts` read it as a transcript.
+
+## davinci-resolve
+
+`/davinci-resolve` is a tutor for DaVinci Resolve 21 (free and Studio). It answers "how do I…"
+questions with numbered steps, exact menu paths, Mac and Windows shortcuts, a way to check the
+result, the usual gotcha and the manual page to read next. It is built from Blackmagic's
+[official training page](https://www.blackmagicdesign.com/products/davinciresolve/training):
+the six free Resolve 20 books, the Resolve 21 Reference Manual and the New Features Guide.
+
+- `references/` holds notes written for this repo: the interface and free-vs-Studio map,
+  shortcuts, the full effect, transition, Fusion node and Fairlight FX catalogs (with
+  Studio-only flags), recipes for editing, color, audio, Fusion and delivery, the training map
+  (books, lessons with page ranges, videos, exams) and what changed in 21.
+- `references/manual-index.tsv` is a 5,300-row contents index of all eight manuals with PDF
+  page numbers, built by `scripts/build_index.py`.
+- The manuals themselves are not in the repo. `scripts/fetch_docs.sh` downloads them from
+  Blackmagic as PDF and text into `~/.cache/davinci-resolve-docs` (needs `curl` and
+  `pdftotext`), and `scripts/find.py` searches them by page so every answer can be checked.
+
+The training videos are listed with their lengths and topics, but they have not been watched.
+For subtitles in the free version, it hands off to `/speech-to-text`.
